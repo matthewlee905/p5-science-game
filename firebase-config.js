@@ -74,13 +74,14 @@ class LeaderboardService {
     }
   }
 
-  async submitScore(lessonKey, { studentClass, studentName, score, accuracy, maxCombo }) {
+  async submitScore(lessonKey, { studentClass, studentName, score, accuracy, maxCombo, gameMode }) {
     const cleanEntry = {
       studentClass: (studentClass || '未填班別').trim().slice(0, 8),
       studentName: (studentName || '匿名科學家').trim().slice(0, 20),
-      score: Math.max(0, Math.round(score)),
+      score: Math.max(0, Math.min(20000, Math.round(score))),
       accuracy: Math.max(0, Math.min(100, Math.round(accuracy))),
       maxCombo: Math.max(0, Math.round(maxCombo)),
+      gameMode: (gameMode || '🐉 Boss戰').slice(0, 16),
     };
 
     if (this.isCloud && this.db && this.firestoreMod) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>五年級科學大挑戰｜iPad 互動溫習遊戲</title>
+  <title>五年級科學大亂鬥｜iPad 互動遊戲</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -15,8 +15,8 @@
       <div class="brand" id="btn-home" role="button" tabindex="0" title="返回主頁">
         <span class="brand-icon">🔬</span>
         <div class="brand-text">
-          <h1>五年級科學大挑戰</h1>
-          <span class="brand-sub" id="cloud-status-badge">📱 本機試玩模式</span>
+          <h1>五年級科學大亂鬥</h1>
+          <span class="brand-sub" id="cloud-status-badge">📱 連線中...</span>
         </div>
       </div>
 
@@ -31,7 +31,7 @@
         </button>
         <button id="btn-open-leaderboard" class="icon-pill gold" type="button">
           <span class="pill-icon">🏆</span>
-          <span class="pill-label">排行榜</span>
+          <span class="pill-label">全班排行榜</span>
         </button>
       </div>
     </header>
@@ -41,13 +41,10 @@
       <section class="hero-card">
         <div class="hero-left">
           <div class="badge-row">
-            <span class="tag tag-blue">iPad 觸控優化</span>
+            <span class="tag tag-blue">🎮 三大遊戲模式</span>
             <span class="tag tag-green">第 6、7、8、10 課</span>
           </div>
-          <h2>準備好挑戰科學擂台未？</h2>
-          <p class="hero-desc">
-            揀選你要溫習的課次，可以<strong>單人衝分爭奪全班排行榜</strong>，或者同同學<strong>左右並排同屏拔河對戰</strong>！
-          </p>
+          <h2>揀選你的科學英雄，開戰！</h2>
 
           <!-- Student Profile -->
           <div class="profile-box">
@@ -61,71 +58,91 @@
             </div>
           </div>
 
+          <!-- Hero Picker -->
+          <div class="section-label">🦸 選擇出戰英雄（影響 RPG 技能與特效）：</div>
+          <div class="hero-picker" id="hero-picker"></div>
+
           <!-- Lesson Selector -->
-          <div class="lesson-selector">
-            <div class="section-label">📚 選擇溫習範圍：</div>
-            <div class="lesson-grid" id="lesson-buttons">
-              <button class="lesson-btn active" data-lesson="all" type="button">
-                <span class="lesson-emoji">🌟</span>
-                <strong>四課大綜合</strong>
-                <small>全範圍混合挑戰</small>
-              </button>
-              <button class="lesson-btn" data-lesson="6" type="button">
-                <span class="lesson-emoji">🎈</span>
-                <strong>第 6 課</strong>
-                <small>空氣的特性</small>
-              </button>
-              <button class="lesson-btn" data-lesson="7" type="button">
-                <span class="lesson-emoji">🧊</span>
-                <strong>第 7 課</strong>
-                <small>可逆與不可逆變化</small>
-              </button>
-              <button class="lesson-btn" data-lesson="8" type="button">
-                <span class="lesson-emoji">⛈️</span>
-                <strong>第 8 課</strong>
-                <small>常見的天氣現象</small>
-              </button>
-              <button class="lesson-btn" data-lesson="10" type="button">
-                <span class="lesson-emoji">♻️</span>
-                <strong>第 10 課</strong>
-                <small>科技應對環境問題</small>
-              </button>
-            </div>
+          <div class="section-label" style="margin-top: 14px;">📚 選擇溫習範圍：</div>
+          <div class="lesson-grid" id="lesson-buttons">
+            <button class="lesson-btn active" data-lesson="all" type="button">
+              <span class="lesson-emoji">🌟</span>
+              <strong>四課大綜合</strong>
+              <small>全範圍混合</small>
+            </button>
+            <button class="lesson-btn" data-lesson="6" type="button">
+              <span class="lesson-emoji">🎈</span>
+              <strong>第 6 課</strong>
+              <small>空氣的特性</small>
+            </button>
+            <button class="lesson-btn" data-lesson="7" type="button">
+              <span class="lesson-emoji">🧊</span>
+              <strong>第 7 課</strong>
+              <small>可逆與不可逆</small>
+            </button>
+            <button class="lesson-btn" data-lesson="8" type="button">
+              <span class="lesson-emoji">⛈️</span>
+              <strong>第 8 課</strong>
+              <small>天氣現象</small>
+            </button>
+            <button class="lesson-btn" data-lesson="10" type="button">
+              <span class="lesson-emoji">♻️</span>
+              <strong>第 10 課</strong>
+              <small>環保科技</small>
+            </button>
           </div>
         </div>
 
-        <!-- Mode Selection Cards -->
+        <!-- 3 Mode Selection Cards -->
         <div class="mode-cards">
           <button id="btn-start-solo" class="mode-card mode-solo" type="button">
-            <div class="mode-icon">🚀</div>
-            <div class="mode-info">
-              <h3>單人衝分挑戰</h3>
-              <p>每局 12 題｜速度＋連擊加分｜答錯即時科學解說｜成績直上全班排行榜！</p>
+            <div class="mode-head">
+              <span class="mode-icon">🐉</span>
+              <span class="mode-pill">衝排行榜</span>
             </div>
-            <div class="mode-cta">開始衝分 ➜</div>
+            <div class="mode-info">
+              <h3>怪獸 Boss 闖關戰</h3>
+              <p>發射技能轟爆科學大魔王！3 連擊儲滿必殺技（雙倍傷害＋回血），答錯即時學破招！</p>
+            </div>
+            <div class="mode-cta">出戰打 Boss ➜</div>
+          </button>
+
+          <button id="btn-start-arcade" class="mode-card mode-arcade" type="button">
+            <div class="mode-head">
+              <span class="mode-icon">🏭</span>
+              <span class="mode-pill">動作街機 · 衝榜</span>
+            </div>
+            <div class="mode-info">
+              <h3>極速分類街機（60 秒）</h3>
+              <p>免答選擇題！物件從天而降，用 iPad 手指<strong>拖拉或快按</strong>分類，連中觸發 Fever 雙倍狂熱！</p>
+            </div>
+            <div class="mode-cta">開動輸送帶 ➜</div>
           </button>
 
           <button id="btn-start-versus" class="mode-card mode-versus" type="button">
-            <div class="mode-icon">⚔️</div>
-            <div class="mode-info">
-              <h3>雙人同屏對戰（左右並排）</h3>
-              <p>兩人並排共用 iPad 搶答拔河！答中出招推進能量條，答錯冰凍 2 秒！</p>
+            <div class="mode-head">
+              <span class="mode-icon">⚔️</span>
+              <span class="mode-pill">左右並排雙人</span>
             </div>
-            <div class="mode-cta">開始對決 ➜</div>
+            <div class="mode-info">
+              <h3>雙人怪獸道具大亂鬥</h3>
+              <p>兩人並排共用 iPad 搶答拔河！連勝觸發<strong>濃煙遮屏、絕對零度冰凍、雙倍重擊</strong>！</p>
+            </div>
+            <div class="mode-cta">雙人開打 ➜</div>
           </button>
         </div>
       </section>
     </main>
 
-    <!-- SCREEN 2: SOLO GAME -->
+    <!-- SCREEN 2: MODE 1 - MONSTER BOSS RPG BATTLE -->
     <main id="screen-solo" class="screen">
       <div class="solo-hud">
         <div class="hud-chip">
-          <span class="hud-label">題目</span>
+          <span class="hud-label">關卡</span>
           <strong id="solo-progress">1 / 12</strong>
         </div>
         <div class="hud-chip timer-chip">
-          <span class="hud-label">剩餘時間</span>
+          <span class="hud-label">倒數</span>
           <strong id="solo-timer">20s</strong>
         </div>
         <div class="hud-chip combo-chip">
@@ -136,14 +153,35 @@
           <span class="hud-label">積分</span>
           <strong id="solo-score">0</strong>
         </div>
-        <button id="btn-solo-quit" class="btn-ghost-sm" type="button">退出</button>
+        <button id="btn-solo-quit" class="btn-ghost-sm" type="button">撤退</button>
       </div>
 
-      <div class="progress-bar-wrap">
-        <div id="solo-progress-fill" class="progress-bar-fill"></div>
-      </div>
+      <!-- ANIMATED RPG BATTLE STAGE -->
+      <section class="battle-stage" id="rpg-stage">
+        <div class="fighter fighter-hero" id="rpg-hero-wrap">
+          <div class="fighter-name" id="rpg-hero-name">🤖 氣壓機械人</div>
+          <div class="hearts-row" id="rpg-hero-hearts">❤️❤️❤️❤️❤️</div>
+          <div class="sprite-box hero-sprite" id="rpg-hero-sprite">🤖</div>
+          <div class="ult-wrap">
+            <div class="ult-bar"><div id="rpg-ult-fill" class="ult-fill" style="width: 0%"></div></div>
+            <button id="btn-rpg-ult" class="btn-ult" type="button" disabled>⚡ 必殺技儲氣中 (0/3)</button>
+          </div>
+        </div>
 
-      <section class="question-stage">
+        <div class="battle-fx-layer" id="rpg-fx-layer"></div>
+
+        <div class="fighter fighter-boss" id="rpg-boss-wrap">
+          <div class="fighter-name" id="rpg-boss-name">😈 終極混沌科學王</div>
+          <div class="boss-hp-wrap">
+            <div class="boss-hp-bar"><div id="rpg-boss-hp-fill" class="boss-hp-fill" style="width: 100%"></div></div>
+            <span id="rpg-boss-hp-text" class="boss-hp-text">1000 / 1000 HP</span>
+          </div>
+          <div class="sprite-box boss-sprite" id="rpg-boss-sprite">😈</div>
+        </div>
+      </section>
+
+      <!-- RPG QUESTION PANEL -->
+      <section class="question-stage compact-stage">
         <div class="question-meta">
           <span id="solo-lesson-tag" class="tag tag-blue">第 6 課</span>
           <span id="solo-topic-tag" class="tag tag-purple">實驗推論</span>
@@ -154,29 +192,67 @@
       </section>
     </main>
 
-    <!-- SOLO EXPLANATION OVERLAY (ON WRONG ANSWER) -->
+    <!-- SOLO EXPLANATION OVERLAY -->
     <div id="solo-explain-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
       <div class="modal-card explain-card">
         <div class="explain-header">
-          <span class="explain-badge">💡 科學小解說（已暫停計時）</span>
-          <button id="btn-explain-speak" class="btn-speak" type="button">🗣️ 朗讀解說</button>
+          <span class="explain-badge">🛡️ Boss 反擊！快睇破招秘笈（已暫停計時）</span>
+          <button id="btn-explain-speak" class="btn-speak" type="button">🗣️ 朗讀秘笈</button>
         </div>
         <div class="explain-answer-box">
-          <span>正確答案：</span>
+          <span>正確破招：</span>
           <strong id="explain-correct-answer"></strong>
         </div>
         <p id="explain-text" class="explain-body"></p>
-        <button id="btn-explain-next" class="btn-primary-lg" type="button">我明白喇！下一題 ➜</button>
+        <button id="btn-explain-next" class="btn-primary-lg" type="button">學識破招！繼續反擊 ➜</button>
       </div>
     </div>
 
-    <!-- SCREEN 3: 2-PLAYER SIDE-BY-SIDE BATTLE -->
+    <!-- SCREEN 3: MODE 2 - 60s FALLING OBJECTS ARCADE SORTING -->
+    <main id="screen-arcade" class="screen">
+      <div class="solo-hud">
+        <div class="hud-chip">
+          <span class="hud-label">生命</span>
+          <strong id="arcade-hearts">❤️❤️❤️❤️❤️</strong>
+        </div>
+        <div class="hud-chip timer-chip">
+          <span class="hud-label">時間</span>
+          <strong id="arcade-timer">60s</strong>
+        </div>
+        <div class="hud-chip combo-chip">
+          <span class="hud-label">連擊</span>
+          <strong id="arcade-combo">0</strong>
+        </div>
+        <div class="hud-chip score-chip">
+          <span class="hud-label">街機分</span>
+          <strong id="arcade-score">0</strong>
+        </div>
+        <button id="btn-arcade-quit" class="btn-ghost-sm" type="button">結束</button>
+      </div>
+
+      <div class="arcade-banner">
+        <div>
+          <strong id="arcade-deck-title">🎈 第 6 課：空氣特性分類廠</strong>
+          <span id="arcade-deck-sub">用手指拖拉跌落嚟嘅卡片去對應閘口，或者直接快按閘口發射！</span>
+        </div>
+        <span id="arcade-fever-badge" class="fever-badge hidden">🔥 FEVER 雙倍積分！</span>
+      </div>
+
+      <section class="arcade-field" id="arcade-field">
+        <div id="arcade-toast" class="arcade-toast hidden"></div>
+        <div id="arcade-items-layer" class="arcade-items-layer"></div>
+        <div class="danger-line"><span>⚠️ 危險線：撞線會扣心心！</span></div>
+      </section>
+
+      <div id="arcade-bins" class="arcade-bins"></div>
+    </main>
+
+    <!-- SCREEN 4: MODE 3 - 2-PLAYER SIDE-BY-SIDE MONSTER POWER-UP BRAWL -->
     <main id="screen-versus" class="screen">
-      <!-- Top Tug-of-War & Round HUD -->
       <div class="versus-top">
         <div class="versus-header-row">
           <div class="player-badge p1-badge">
-            <span>🔵 藍隊 P1</span>
+            <span>🔵 藍隊怪獸</span>
             <strong id="vs-p1-score">0</strong>
           </div>
           <div class="versus-center-info">
@@ -185,31 +261,33 @@
             <button id="btn-vs-quit" class="btn-ghost-sm" type="button">結束</button>
           </div>
           <div class="player-badge p2-badge">
-            <span>🔴 紅隊 P2</span>
+            <span>🔴 紅隊怪獸</span>
             <strong id="vs-p2-score">0</strong>
           </div>
         </div>
 
-        <!-- Animated Energy Tug-of-War Bar -->
-        <div class="tug-wrap">
-          <span class="tug-goal p1-goal">藍隊勝</span>
-          <div class="tug-track">
-            <div id="tug-p1-fill" class="tug-fill p1-fill" style="width: 50%"></div>
-            <div id="tug-marker" class="tug-marker" style="left: 50%">⚡</div>
-            <div class="tug-ticks">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <!-- Animated Mini Monster Clash + Tug-of-War Bar -->
+        <div class="vs-clash-strip" id="vs-clash-strip">
+          <div class="vs-avatar" id="vs-p1-avatar">🤖</div>
+          <div class="tug-wrap flex-1">
+            <div class="tug-track">
+              <div id="tug-p1-fill" class="tug-fill p1-fill" style="width: 50%"></div>
+              <div id="tug-marker" class="tug-marker" style="left: 50%">⚡</div>
+              <div class="tug-ticks">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </div>
-          <span class="tug-goal p2-goal">紅隊勝</span>
+          <div class="vs-avatar" id="vs-p2-avatar">🦖</div>
         </div>
 
         <!-- Shared Question Box -->
         <div class="versus-question-box">
           <div class="vs-q-meta">
             <span id="vs-lesson-tag" class="tag tag-blue">第 6 課</span>
-            <span id="vs-skill-banner" class="skill-banner hidden">⚡ 大氣壓強重擊！</span>
+            <span id="vs-skill-banner" class="skill-banner hidden">⚡ 觸發道具！</span>
           </div>
-          <h2 id="vs-question-text" class="vs-question-text">準備對決...</h2>
+          <h2 id="vs-question-text" class="vs-question-text">準備開打...</h2>
         </div>
       </div>
 
@@ -220,7 +298,11 @@
           <div id="vs-p1-options" class="vs-options"></div>
           <div id="p1-freeze" class="freeze-overlay hidden">
             <div class="freeze-icon">❄️</div>
-            <div class="freeze-text">答錯冰凍中！<span id="p1-freeze-sec">2</span>s</div>
+            <div class="freeze-text">絕對零度冰凍！<span id="p1-freeze-sec">2</span>s</div>
+          </div>
+          <div id="p1-smoke" class="smoke-overlay hidden">
+            <div class="freeze-icon">🌫️</div>
+            <div class="freeze-text">對手發射濃煙彈！視線模糊中...</div>
           </div>
         </div>
 
@@ -229,13 +311,17 @@
           <div id="vs-p2-options" class="vs-options"></div>
           <div id="p2-freeze" class="freeze-overlay hidden">
             <div class="freeze-icon">❄️</div>
-            <div class="freeze-text">答錯冰凍中！<span id="p2-freeze-sec">2</span>s</div>
+            <div class="freeze-text">絕對零度冰凍！<span id="p2-freeze-sec">2</span>s</div>
+          </div>
+          <div id="p2-smoke" class="smoke-overlay hidden">
+            <div class="freeze-icon">🌫️</div>
+            <div class="freeze-text">對手發射濃煙彈！視線模糊中...</div>
           </div>
         </div>
       </div>
     </main>
 
-    <!-- SCREEN 4: RESULT & REVIEW -->
+    <!-- SCREEN 5: RESULT & REVIEW -->
     <main id="screen-result" class="screen">
       <section class="result-card">
         <div class="result-trophy" id="result-trophy">🏆</div>
