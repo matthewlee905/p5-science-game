@@ -462,6 +462,13 @@ async function finishSolo(victory = true) {
     accuracy,
     maxCombo: s.maxCombo,
     gameMode: '🐉 Boss戰',
+    correctCount: s.correctCount,
+    totalCount: s.questions.length,
+    wrongItems: s.wrongList.map((q) => ({
+      lesson: q.lesson,
+      topic: q.topic || '綜合知識',
+      question: q.question,
+    })),
   });
 
   $('result-trophy').textContent = s.bossHp <= 0 ? '👑' : victory ? '🏆' : '💥';
@@ -741,6 +748,7 @@ function recordArcadeWrong(itemObj, rightBinLabel) {
   if (!a.wrongList.some((w) => w.question === itemObj.data.text)) {
     a.wrongList.push({
       lesson: itemObj.deck.lesson,
+      topic: itemObj.deck.title.replace(/^[^：]+：/, ''),
       question: `【分類街機】「${itemObj.data.text}」應歸類到哪裡？`,
       shuffledOptions: [rightBinLabel],
       correctIndex: 0,
@@ -817,6 +825,13 @@ async function finishArcade() {
     accuracy,
     maxCombo: a.maxCombo,
     gameMode: '🏭 極速分類',
+    correctCount: a.correctCount,
+    totalCount: a.totalHandled,
+    wrongItems: a.wrongList.map((w) => ({
+      lesson: w.lesson,
+      topic: w.topic || '極速分類',
+      question: w.question,
+    })),
   });
 
   $('result-trophy').textContent = a.score >= 1500 ? '🏆' : '⚡';
