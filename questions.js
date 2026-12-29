@@ -25,6 +25,7 @@ export const QUESTIONS = [
     id: 'L6-01',
     lesson: 6,
     topic: '實驗推論',
+    diagram: 'balloon-balance',
     question: '在天平兩端分別掛上一個充了氣的氣球和一個未充氣的氣球，天平會出現什麼現象？',
     options: [
       '充了氣的氣球一端較低（較重）',
@@ -39,6 +40,7 @@ export const QUESTIONS = [
     id: 'L6-02',
     lesson: 6,
     topic: '實驗推論',
+    diagram: 'cup-tissue-vertical',
     question: '把塞有乾紙巾的玻璃杯倒轉，垂直壓入水中，杯內的紙巾為什麼不會沾濕？',
     options: [
       '杯內的空氣佔有空間，阻止了水進入杯內',
@@ -53,7 +55,8 @@ export const QUESTIONS = [
     id: 'L6-03',
     lesson: 6,
     topic: '實驗推論',
-    question: '承上題，如果把倒轉浸在水中的玻璃杯稍微傾斜，會發生什麼事？',
+    diagram: 'cup-tissue-tilted',
+    question: '把塞有乾紙巾的玻璃杯倒轉浸入水中後，如果把玻璃杯稍微傾斜，會發生什麼事？',
     options: [
       '空氣會以氣泡形式流走，水進入杯內並沾濕紙巾',
       '紙巾仍然完全不會沾濕',
@@ -90,6 +93,7 @@ export const QUESTIONS = [
     id: 'L6-06',
     lesson: 6,
     topic: '生活現象',
+    diagram: 'drink-box-pressure',
     question: '用飲管用力吸走紙包飲品盒內的空氣後，飲品盒為什麼會被壓扁？',
     options: [
       '盒內空氣減少使壓強變小，盒外較大的大氣壓強把盒子壓扁',
@@ -104,6 +108,7 @@ export const QUESTIONS = [
     id: 'L6-07',
     lesson: 6,
     topic: '生活應用',
+    diagram: 'suction-cup',
     question: '吸盤掛鉤壓向平滑牆壁後能牢牢固定，主要原因是什麼？',
     options: [
       '擠出吸盤內空氣後，外部較大的大氣壓強把掛鉤緊壓在牆上',
@@ -155,6 +160,7 @@ export const QUESTIONS = [
     id: 'L6-11',
     lesson: 6,
     topic: '生活應用',
+    diagram: 'ac-convection',
     question: '為了讓整個房間更快降溫，空調機（冷氣機）應該安裝在房間的哪個位置？',
     options: [
       '較高位置（接近天花板），讓冷空氣下降',
@@ -169,6 +175,7 @@ export const QUESTIONS = [
     id: 'L6-12',
     lesson: 6,
     topic: '生活安全',
+    diagram: 'fire-escape',
     question: '發生火警時，為什麼我們應該蹲下或爬行逃生？',
     options: [
       '濃煙會隨熱空氣上升，地面附近有較清新的空氣可呼吸',
@@ -283,6 +290,7 @@ export const QUESTIONS = [
     id: 'L7-07',
     lesson: 7,
     topic: '實驗推論',
+    diagram: 'rust-conditions',
     question: '鐵生鏽（金屬腐蝕）需要哪兩個必要條件「同時存在」才會發生？',
     options: [
       '水和空氣',
@@ -367,6 +375,7 @@ export const QUESTIONS = [
     id: 'L7-13',
     lesson: 7,
     topic: '概念判斷',
+    diagram: 'water-states',
     question: '水受熱會______成水蒸氣，水蒸氣遇冷會______變回水。橫線應填入？',
     options: [
       '蒸發；凝結',
@@ -424,7 +433,8 @@ export const QUESTIONS = [
   {
     id: 'L8-04',
     lesson: 8,
-    topic: '概念配對',
+    topic: '天氣：霧',
+    diagram: 'weather-frost-fog',
     question: '「明顯降溫時，接近地面的水蒸氣遇冷凝結成小水滴」描述的是哪種天氣現象？',
     options: ['霧', '霜', '雪', '雹'],
     answer: 0,
@@ -433,7 +443,8 @@ export const QUESTIONS = [
   {
     id: 'L8-05',
     lesson: 8,
-    topic: '溫度判斷',
+    topic: '天氣：霜',
+    diagram: 'weather-frost-fog',
     question: '當物體表面溫度低於 0°C，空氣中的水蒸氣「沒有經過液態」直接在物體表面凝結成冰晶，這是什麼現象？',
     options: ['霜', '霧', '雨', '雹'],
     answer: 0,
@@ -456,7 +467,8 @@ export const QUESTIONS = [
   {
     id: 'L8-07',
     lesson: 8,
-    topic: '溫度判斷',
+    topic: '天氣：雨',
+    diagram: 'weather-rain-snow',
     question: '如果雲中的冰晶開始下降，途中經過的空氣溫度「高於 0°C」，最終落到地面會變成什麼？',
     options: ['雨（水滴）', '雪（冰晶）', '雹（冰粒）', '白霜'],
     answer: 0,
@@ -465,7 +477,8 @@ export const QUESTIONS = [
   {
     id: 'L8-08',
     lesson: 8,
-    topic: '溫度判斷',
+    topic: '天氣：雪',
+    diagram: 'weather-rain-snow',
     question: '雲中小水滴遇冷凝結成冰晶後開始下降，在什麼空氣溫度下，落到地面會形成「雪」？',
     options: [
       '0°C 或低於 0°C',
@@ -479,7 +492,8 @@ export const QUESTIONS = [
   {
     id: 'L8-09',
     lesson: 8,
-    topic: '科學原理',
+    topic: '天氣：雹',
+    diagram: 'weather-hail',
     question: '哪一種天氣現象需要「強烈的上升暖氣流」，令冰晶在凍結層以上不停翻滾、反覆結冰變大後掉落地面？',
     options: ['雹（冰粒）', '霧（水滴）', '霜（冰晶）', '毛毛雨'],
     answer: 0,
@@ -626,6 +640,7 @@ export const QUESTIONS = [
     id: 'L10-08',
     lesson: 10,
     topic: '數據分析',
+    diagram: 'ph-scale',
     question: '酸鹼值（pH 值）是評估水質安全的重要指標。以下哪項描述正確？',
     options: [
       'pH 值小於 7 呈酸性，大於 7 呈鹼性',
@@ -640,6 +655,7 @@ export const QUESTIONS = [
     id: 'L10-09',
     lesson: 10,
     topic: '環保設施',
+    diagram: 'waste-parks',
     question: '香港哪個大型環保設施專門分解「廚餘」並轉化為生物氣以發電？',
     options: [
       'O·PARK 有機資源回收中心',

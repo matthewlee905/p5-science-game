@@ -126,7 +126,7 @@
             </div>
             <div class="mode-info">
               <h3>雙人怪獸道具大亂鬥</h3>
-              <p>兩人並排共用 iPad 搶答拔河！連勝觸發<strong>濃煙遮屏、絕對零度冰凍、雙倍重擊</strong>！</p>
+              <p>兩人並排共用 iPad 搶答拔河（左右選項獨立打亂）！連勝觸發<strong>5 秒下回合冰凍、電鍍護盾、雙倍重擊</strong>！</p>
             </div>
             <div class="mode-cta">雙人開打 ➜</div>
           </button>
@@ -188,6 +188,7 @@
           <button id="btn-solo-speak" class="btn-speak" type="button">🗣️ 再讀一次</button>
         </div>
         <h2 id="solo-question-text" class="question-text">題目載入中...</h2>
+        <div id="solo-diagram" class="diagram-box hidden"></div>
         <div id="solo-options" class="options-grid"></div>
       </section>
     </main>
@@ -287,35 +288,36 @@
             <span id="vs-lesson-tag" class="tag tag-blue">第 6 課</span>
             <span id="vs-skill-banner" class="skill-banner hidden">⚡ 觸發道具！</span>
           </div>
-          <h2 id="vs-question-text" class="vs-question-text">準備開打...</h2>
+          <div class="vs-q-body">
+            <h2 id="vs-question-text" class="vs-question-text">準備開打...</h2>
+            <div id="vs-diagram" class="diagram-box vs-diagram-box hidden"></div>
+          </div>
         </div>
       </div>
 
       <!-- Side-by-Side Answer Panels -->
       <div class="versus-arena">
         <div class="player-panel p1-panel" id="p1-panel">
-          <div class="panel-title">🔵 藍隊（左邊同學）</div>
+          <div class="panel-title">
+            🔵 藍隊（左邊同學）
+            <span id="p1-shield-badge" class="shield-pill hidden">🛡️ 護盾中</span>
+          </div>
           <div id="vs-p1-options" class="vs-options"></div>
           <div id="p1-freeze" class="freeze-overlay hidden">
             <div class="freeze-icon">❄️</div>
-            <div class="freeze-text">絕對零度冰凍！<span id="p1-freeze-sec">2</span>s</div>
-          </div>
-          <div id="p1-smoke" class="smoke-overlay hidden">
-            <div class="freeze-icon">🌫️</div>
-            <div class="freeze-text">對手發射濃煙彈！視線模糊中...</div>
+            <div class="freeze-text">絕對零度冰凍！<span id="p1-freeze-sec">5</span>s</div>
           </div>
         </div>
 
         <div class="player-panel p2-panel" id="p2-panel">
-          <div class="panel-title">🔴 紅隊（右邊同學）</div>
+          <div class="panel-title">
+            🔴 紅隊（右邊同學）
+            <span id="p2-shield-badge" class="shield-pill hidden">🛡️ 護盾中</span>
+          </div>
           <div id="vs-p2-options" class="vs-options"></div>
           <div id="p2-freeze" class="freeze-overlay hidden">
             <div class="freeze-icon">❄️</div>
-            <div class="freeze-text">絕對零度冰凍！<span id="p2-freeze-sec">2</span>s</div>
-          </div>
-          <div id="p2-smoke" class="smoke-overlay hidden">
-            <div class="freeze-icon">🌫️</div>
-            <div class="freeze-text">對手發射濃煙彈！視線模糊中...</div>
+            <div class="freeze-text">絕對零度冰凍！<span id="p2-freeze-sec">5</span>s</div>
           </div>
         </div>
       </div>

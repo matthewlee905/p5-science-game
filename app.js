@@ -1,5 +1,6 @@
 import { QUESTIONS, LESSON_NAMES, SCIENCE_SKILLS } from './questions.js';
 import { ARCADE_DECKS, HEROES, BOSSES } from './arcade-data.js';
+import { DIAGRAMS } from './diagrams.js';
 import { sound } from './audio.js';
 import { leaderboard } from './firebase-config.js';
 
@@ -98,13 +99,16 @@ const state = {
     p2Score: 0,
     p1Streak: 0,
     p2Streak: 0,
+    p1Shield: false,
+    p2Shield: false,
+    pendingFreezeTarget: 0, // 1 or 2: freeze that player for 5s when next round starts
     tug: 0,
     p1Frozen: false,
     p2Frozen: false,
-    p1FreezeTimer: null,
-    p2FreezeTimer: null,
-    p1SmokeTimer: null,
-    p2SmokeTimer: null,
+    p1FreezeInterval: null,
+    p2FreezeInterval: null,
+    p1CorrectIdx: 0,
+    p2CorrectIdx: 0,
     roundResolved: false,
     wrongList: [],
     missedCurrentRound: false,
@@ -118,10 +122,8 @@ function getSelectedHero() {
 function stopAllTimers() {
   clearInterval(state.solo.timerId);
   stopArcadeLoops();
-  clearTimeout(state.vs.p1FreezeTimer);
-  clearTimeout(state.vs.p2FreezeTimer);
-  clearTimeout(state.vs.p1SmokeTimer);
-  clearTimeout(state.vs.p2SmokeTimer);
+  clearInterval(state.vs.p1FreezeInterval);
+  clearInterval(state.vs.p2FreezeInterval);
 }
 
 function showScreen(name) {
@@ -309,6 +311,15 @@ function renderSoloQuestion() {
   $('solo-lesson-tag').textContent = `第 ${q.lesson} 課`;
   $('solo-topic-tag').textContent = q.topic;
   $('solo-question-text').textContent = q.question;
+
+  const soloDiag = $('solo-diagram');
+  if (q.diagram && DIAGRAMS[q.diagram]) {
+    soloDiag.innerHTML = DIAGRAMS[q.diagram];
+    soloDiag.classList.remove('hidden');
+  } else {
+    soloDiag.innerHTML = '';
+    soloDiag.classList.add('hidden');
+  }
 
   const grid = $('solo-options');
   grid.innerHTML = '';
@@ -841,13 +852,16 @@ function startVersus() {
     p2Score: 0,
     p1Streak: 0,
     p2Streak: 0,
+    p1Shield: false,
+    p2Shield: false,
+    pendingFreezeTarget: 0,
     tug: 0,
     p1Frozen: false,
     p2Frozen: false,
-    p1FreezeTimer: null,
-    p2FreezeTimer: null,
-    p1SmokeTimer: null,
-    p2SmokeTimer: null,
+    p1FreezeInterval: null,
+    p2FreezeInterval: null,
+    p1CorrectIdx: 0,
+    p2CorrectIdx: 0,
     roundResolved: false,
     wrongList: [],
     missedCurrentRound: false,
@@ -855,10 +869,14 @@ function startVersus() {
 
   $('p1-freeze').classList.add('hidden');
   $('p2-freeze').classList.add('hidden');
-  $('p1-smoke').classList.add('hidden');
-  $('p2-smoke').classList.add('hidden');
+  updateShieldBadges();
   updateTugBar();
   renderVersusRound();
+}
+
+function updateShieldBadges() {
+  $('p1-shield-badge').classList.toggle('hidden', !state.vs.p1Shield);
+  $('p2-shield-badge').classList.toggle('hidden', !state.vs.p2Shield);
 }
 
 function updateTugBar() {
@@ -885,56 +903,82 @@ function renderVersusRound() {
   $('vs-lesson-tag').textContent = `第 ${q.lesson} 課 · ${q.topic}`;
   $('vs-question-text').textContent = q.question;
 
-  renderPlayerOptions(1, q);
-  renderPlayerOptions(2, q);
+  const vsDiag = $('vs-diagram');
+  if (q.diagram && DIAGRAMS[q.diagram]) {
+    vsDiag.innerHTML = DIAGRAMS[q.diagram];
+    vsDiag.classList.remove('hidden');
+  } else {
+    vsDiag.innerHTML = '';
+    vsDiag.classList.add('hidden');
+  }
+
+  // 左右兩邊獨立隨機打亂選項順序，防止偷睇對手按鈕位置！
+  renderPlayerOptionsIndependent(1, q);
+  renderPlayerOptionsIndependent(2, q);
   sound.speak(q.question);
+
+  // 若上一回合觸發了「下回合冰凍 5 秒」，現在新題出現即開始冰凍倒數！
+  if (v.pendingFreezeTarget === 1 || v.pendingFreezeTarget === 2) {
+    const target = v.pendingFreezeTarget;
+    v.pendingFreezeTarget = 0;
+    const hasShield = target === 1 ? v.p1Shield : v.p2Shield;
+    if (hasShield) {
+      if (target === 1) v.p1Shield = false;
+      else v.p2Shield = false;
+      updateShieldBadges();
+      const banner = $('vs-skill-banner');
+      banner.textContent = `${target === 1 ? '🔵 藍隊' : '🔴 紅隊'}🛡️ 電鍍護盾抵擋了 5 秒冰凍！`;
+      banner.classList.remove('hidden');
+    } else {
+      freezePlayer(target, 5);
+    }
+  }
 }
 
-function renderPlayerOptions(playerNum, q) {
+function renderPlayerOptionsIndependent(playerNum, q) {
   const container = $(`vs-p${playerNum}-options`);
   container.innerHTML = '';
-  q.shuffledOptions.forEach((optText, idx) => {
+  const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+  const shuffledOpts = shuffle(indexed);
+  const correctIdx = shuffledOpts.findIndex((o) => o.isCorrect);
+
+  if (playerNum === 1) state.vs.p1CorrectIdx = correctIdx;
+  else state.vs.p2CorrectIdx = correctIdx;
+
+  shuffledOpts.forEach((opt, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'vs-opt-btn';
-    btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${escapeHtml(optText)}</span>`;
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${escapeHtml(opt.text)}</span>`;
     btn.addEventListener('click', () => handleVersusAnswer(playerNum, idx, btn));
     container.appendChild(btn);
   });
 }
 
-function freezePlayer(playerNum, durationMs = 2000) {
+function freezePlayer(playerNum, seconds = 2) {
   const v = state.vs;
   const key = playerNum === 1 ? 'p1Frozen' : 'p2Frozen';
-  const timerKey = playerNum === 1 ? 'p1FreezeTimer' : 'p2FreezeTimer';
+  const intervalKey = playerNum === 1 ? 'p1FreezeInterval' : 'p2FreezeInterval';
   const overlay = $(`p${playerNum}-freeze`);
   const secEl = $(`p${playerNum}-freeze-sec`);
 
+  clearInterval(v[intervalKey]);
+  let remain = seconds;
   v[key] = true;
   overlay.classList.remove('hidden');
-  secEl.textContent = String(Math.ceil(durationMs / 1000));
+  secEl.textContent = String(remain);
   sound.playFreeze();
 
-  clearTimeout(v[timerKey]);
-  setTimeout(() => {
-    if (v[key]) secEl.textContent = '1';
-  }, Math.max(500, durationMs - 1000));
-
-  v[timerKey] = setTimeout(() => {
-    v[key] = false;
-    overlay.classList.add('hidden');
-  }, durationMs);
-}
-
-function smokePlayer(targetNum) {
-  const v = state.vs;
-  const timerKey = targetNum === 1 ? 'p1SmokeTimer' : 'p2SmokeTimer';
-  const overlay = $(`p${targetNum}-smoke`);
-  overlay.classList.remove('hidden');
-  clearTimeout(v[timerKey]);
-  v[timerKey] = setTimeout(() => {
-    overlay.classList.add('hidden');
-  }, 2600);
+  v[intervalKey] = setInterval(() => {
+    remain -= 1;
+    if (remain <= 0) {
+      clearInterval(v[intervalKey]);
+      v[key] = false;
+      overlay.classList.add('hidden');
+    } else {
+      secEl.textContent = String(remain);
+    }
+  }, 1000);
 }
 
 function handleVersusAnswer(playerNum, idx, btn) {
@@ -945,12 +989,12 @@ function handleVersusAnswer(playerNum, idx, btn) {
 
   const q = v.questions[v.index];
   const opponent = playerNum === 1 ? 2 : 1;
+  const expectedIdx = playerNum === 1 ? v.p1CorrectIdx : v.p2CorrectIdx;
 
-  if (idx === q.correctIndex) {
+  if (idx === expectedIdx) {
     v.roundResolved = true;
     btn.classList.add('correct');
 
-    // Animate monster lunge
     const av = $(`vs-p${playerNum}-avatar`);
     av.classList.add(playerNum === 1 ? 'attack-r' : 'attack-l');
     setTimeout(() => av.classList.remove('attack-r', 'attack-l'), 240);
@@ -969,23 +1013,37 @@ function handleVersusAnswer(playerNum, idx, btn) {
     }
 
     const streak = playerNum === 1 ? v.p1Streak : v.p2Streak;
-    // 連勝 2 題或 35% 機率觸發戰場干擾道具！
+    // 連勝 2 題或 35% 機率觸發真正有戰略價值的道具！
     if (streak >= 2 || Math.random() < 0.35) {
       const roll = Math.random();
       sound.playPowerup();
-      if (roll < 0.38) {
-        smokePlayer(opponent);
-        callout = '🌫️ 道具發動：濃煙彈遮擋對手視線！';
-      } else if (roll < 0.72) {
-        freezePlayer(opponent, 2400);
-        callout = '❄️ 道具發動：絕對零度冰凍對手！';
+      if (roll < 0.36) {
+        v.pendingFreezeTarget = opponent;
+        callout = '❄️ 道具：下回合開始冰凍對手 5 秒！';
+      } else if (roll < 0.68) {
+        if (playerNum === 1) v.p1Shield = true;
+        else v.p2Shield = true;
+        updateShieldBadges();
+        callout = '🛡️ 道具：獲得電鍍護盾（抵擋一次攻擊或失誤）！';
       } else {
         pushPower = 2;
-        callout = '⚡ 道具發動：雙倍重擊推前 2 格！';
+        callout = '⚡ 道具：雙倍重擊，一次推前 2 格！';
       }
     } else {
       sound.playLaser();
       sound.playCorrect(3);
+    }
+
+    // 若對方有護盾抵擋雙倍重擊，減傷為 1 格
+    if (pushPower === 2) {
+      const oppShield = opponent === 1 ? v.p1Shield : v.p2Shield;
+      if (oppShield) {
+        if (opponent === 1) v.p1Shield = false;
+        else v.p2Shield = false;
+        updateShieldBadges();
+        pushPower = 1;
+        callout = '🛡️ 對手電鍍護盾抵擋了雙倍重擊！';
+      }
     }
 
     if (playerNum === 1) v.tug -= pushPower;
@@ -1004,7 +1062,7 @@ function handleVersusAnswer(playerNum, idx, btn) {
         v.index += 1;
         renderVersusRound();
       }
-    }, 950);
+    }, 1050);
   } else {
     btn.classList.add('wrong');
     if (playerNum === 1) v.p1Streak = 0;
@@ -1013,7 +1071,20 @@ function handleVersusAnswer(playerNum, idx, btn) {
       v.missedCurrentRound = true;
       v.wrongList.push(q);
     }
-    freezePlayer(playerNum, 2000);
+
+    // 若自己有電鍍護盾，抵擋一次答錯冰凍！
+    const selfShield = playerNum === 1 ? v.p1Shield : v.p2Shield;
+    if (selfShield) {
+      if (playerNum === 1) v.p1Shield = false;
+      else v.p2Shield = false;
+      updateShieldBadges();
+      sound.playPowerup();
+      const banner = $('vs-skill-banner');
+      banner.textContent = `${playerNum === 1 ? '🔵 藍隊' : '🔴 紅隊'}🛡️ 電鍍護盾抵擋了答錯冰凍！`;
+      banner.classList.remove('hidden');
+    } else {
+      freezePlayer(playerNum, 3);
+    }
   }
 }
 

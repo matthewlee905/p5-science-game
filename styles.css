@@ -447,7 +447,58 @@ html, body {
 }
 .btn-speak:active { transform: scale(0.95); }
 
-.question-text { font-size: 1.35rem; line-height: 1.45; margin: 0 0 16px; color: #0f172a; }
+.question-text { font-size: 1.32rem; line-height: 1.42; margin: 0 0 12px; color: #0f172a; }
+
+.diagram-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.sci-svg {
+  width: 100%;
+  max-width: 390px;
+  max-height: 132px;
+  border-radius: 14px;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.vs-q-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vs-q-body .vs-question-text {
+  flex: 1;
+  min-width: 240px;
+}
+
+.vs-diagram-box {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.vs-diagram-box .sci-svg {
+  max-width: 270px;
+  max-height: 98px;
+}
+
+.shield-pill {
+  display: inline-block;
+  margin-left: 6px;
+  background: #dcfce7;
+  color: #15803d;
+  border: 2px solid #22c55e;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
 
 .options-grid {
   display: grid;
@@ -609,8 +660,8 @@ html, body {
 
 .arcade-bins {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
 }
 
 .arcade-bin {
